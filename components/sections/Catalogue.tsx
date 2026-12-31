@@ -1,5 +1,6 @@
 import type { Tyre } from "@/types/tyre";
 import { formatSize } from "@/lib/tyre-utils";
+import { TyreDrawing } from "@/components/TyreDrawing";
 
 type CatalogueProps = {
   tyres: Tyre[];
@@ -41,9 +42,21 @@ export function Catalogue({
           {tyres.map((tyre) => (
             <article key={tyre.name} className="card overflow-hidden">
               <div className="grid h-44 place-items-center bg-zinc-950">
-                <div className="grid h-28 w-28 place-items-center rounded-full border-[14px] border-zinc-700 bg-ink shadow-inner">
-                  <span className="h-10 w-10 rounded-full border-4 border-grip" />
-                </div>
+                <TyreDrawing
+                  size={formatSize(tyre.width, tyre.profile, tyre.rim)}
+                  rim={tyre.rim}
+                  tread={
+                    tyre.type === "Performance"
+                      ? "performance"
+                      : tyre.type === "SUV / 4x4"
+                        ? "suv"
+                        : tyre.type === "Touring"
+                          ? "touring"
+                          : "all-season"
+                  }
+                  compact
+                  className="h-40 w-40"
+                />
               </div>
               <div className="p-6">
                 <div className="flex items-center justify-between gap-3">
