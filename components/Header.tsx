@@ -5,7 +5,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-line bg-ink/95 backdrop-blur">
       <div className="container-shell flex h-16 items-center justify-between sm:h-20">
         <a href="#" className="flex items-center gap-2 text-lg font-black uppercase tracking-tight">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-grip text-ink">GP</span>
+          <img src="/icon.svg" alt="" width={36} height={36} className="h-9 w-9" />
           GripPoint
         </a>
         <nav className="hidden items-center gap-7 text-sm font-bold text-zinc-400 md:flex">
