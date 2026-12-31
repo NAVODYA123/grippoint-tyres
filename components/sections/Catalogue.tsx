@@ -45,15 +45,6 @@ export function Catalogue({
                 <TyreDrawing
                   size={formatSize(tyre.width, tyre.profile, tyre.rim)}
                   rim={tyre.rim}
-                  tread={
-                    tyre.type === "Performance"
-                      ? "performance"
-                      : tyre.type === "SUV / 4x4"
-                        ? "suv"
-                        : tyre.type === "Touring"
-                          ? "touring"
-                          : "all-season"
-                  }
                   compact
                   className="h-40 w-40"
                 />

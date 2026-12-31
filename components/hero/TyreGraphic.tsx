@@ -21,6 +21,7 @@ export function TyreGraphic({
         rim={rim}
         wheelTurns={wheelTurns}
         className="h-auto w-full"
+        enableTilt
       />
     </div>
   );
