@@ -1,0 +1,68 @@
+import type { Tyre } from "@/types/tyre";
+
+export const tyres: Tyre[] = [
+  {
+    name: "RoadGrip City",
+    type: "All-season",
+    width: 205,
+    profile: 55,
+    rim: 16,
+    tag: "Daily comfort",
+  },
+  {
+    name: "GripPoint Sport",
+    type: "Performance",
+    width: 225,
+    profile: 45,
+    rim: 17,
+    tag: "Sharp handling",
+  },
+  {
+    name: "TerrainMax",
+    type: "SUV / 4x4",
+    width: 265,
+    profile: 65,
+    rim: 17,
+    tag: "All-road grip",
+  },
+  {
+    name: "RoadGrip Touring",
+    type: "Touring",
+    width: 205,
+    profile: 60,
+    rim: 16,
+    tag: "Quiet comfort",
+  },
+  {
+    name: "GripPoint Allroad",
+    type: "All-season",
+    width: 215,
+    profile: 55,
+    rim: 17,
+    tag: "Versatile grip",
+  },
+  {
+    name: "UrbanGrip",
+    type: "City",
+    width: 215,
+    profile: 60,
+    rim: 16,
+    tag: "City driving",
+  },
+  {
+    name: "SportMax",
+    type: "Performance",
+    width: 225,
+    profile: 50,
+    rim: 17,
+    tag: "Responsive",
+  },
+  {
+    name: "RoadGrip XL",
+    type: "All-season",
+    width: 235,
+    profile: 55,
+    rim: 18,
+    tag: "Long distance",
+  },
+];
