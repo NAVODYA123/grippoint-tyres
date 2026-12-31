@@ -1,0 +1,242 @@
+const services = [
+  {
+    number: "01",
+    title: "Tyre fitting",
+    text: "Professional mounting, balancing and fitment for everyday vehicles.",
+  },
+  {
+    number: "02",
+    title: "Wheel alignment",
+    text: "Precision alignment checks to help tyres wear evenly and last longer.",
+  },
+  {
+    number: "03",
+    title: "Puncture repair",
+    text: "Fast inspections and repairs when a safe, repairable puncture is found.",
+  },
+  {
+    number: "04",
+    title: "Seasonal advice",
+    text: "Straightforward guidance on choosing the right tyre for local conditions.",
+  },
+];
+
+const tyres = [
+  {
+    name: "RoadGrip City",
+    type: "All-season",
+    size: "205/55 R16",
+    tag: "Daily comfort",
+  },
+  {
+    name: "GripPoint Sport",
+    type: "Performance",
+    size: "225/45 R17",
+    tag: "Sharp handling",
+  },
+  {
+    name: "TerrainMax",
+    type: "SUV / 4x4",
+    size: "265/65 R17",
+    tag: "All-road grip",
+  },
+];
+
+const sizeSteps = [
+  ["205", "Tyre width", "The width of the tyre in millimetres."],
+  ["55", "Aspect ratio", "Sidewall height as a percentage of tyre width."],
+  ["R16", "Construction", "R means radial construction; 16 is rim diameter in inches."],
+];
+
+export default function Home() {
+  return (
+    <main>
+      <header className="border-b border-line bg-ink/95">
+        <div className="container-shell flex h-16 items-center justify-between sm:h-20">
+          <a href="#" className="flex items-center gap-2 text-lg font-black uppercase tracking-tight">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-grip text-ink">GP</span>
+            GripPoint
+          </a>
+          <nav className="hidden items-center gap-7 text-sm font-bold text-zinc-400 md:flex">
+            <a className="transition hover:text-grip" href="#services">Services</a>
+            <a className="transition hover:text-grip" href="#catalogue">Catalogue</a>
+            <a className="transition hover:text-grip" href="#guide">Size guide</a>
+            <a className="transition hover:text-grip" href="#contact">Contact</a>
+          </nav>
+          <a href="tel:+440000000000" className="rounded-full bg-grip px-4 py-2 text-sm font-black text-ink transition hover:bg-yellow-300">
+            Call now
+          </a>
+        </div>
+      </header>
+
+      <section className="relative overflow-hidden">
+        <div className="absolute -right-24 top-10 h-72 w-72 rounded-full bg-grip/10 blur-3xl" />
+        <div className="container-shell relative grid min-h-[620px] items-center gap-12 py-16 lg:grid-cols-[1.15fr_.85fr] lg:py-24">
+          <div>
+            <p className="eyebrow">Fictional tyre specialists</p>
+            <h1 className="max-w-3xl text-5xl font-black uppercase leading-[0.95] tracking-tighter text-white sm:text-6xl lg:text-7xl">
+              Grip where <span className="text-grip">it matters.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-zinc-400">
+              Tyres, fitting and honest advice for every journey. Built as a concept project for a modern local tyre shop.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="tel:+440000000000" className="rounded-full bg-grip px-7 py-4 text-center font-black text-ink transition hover:bg-yellow-300">
+                Call +44 0000 000000
+              </a>
+              <a href="#catalogue" className="rounded-full border border-zinc-700 px-7 py-4 text-center font-bold transition hover:border-grip hover:text-grip">
+                Explore tyres
+              </a>
+            </div>
+            <p className="mt-5 text-sm text-zinc-500">Concept project · Placeholder contact details</p>
+          </div>
+
+          <div className="card relative p-7 shadow-glow sm:p-10">
+            <div className="absolute right-6 top-6 h-3 w-3 rounded-full bg-grip" />
+            <p className="text-xs font-bold uppercase tracking-widest text-zinc-500">Recommended fit</p>
+            <div className="my-8 grid aspect-square w-full place-items-center rounded-full border-[18px] border-zinc-800 bg-zinc-950">
+              <div className="grid h-28 w-28 place-items-center rounded-full border-8 border-grip text-center text-sm font-black uppercase text-zinc-300 sm:h-36 sm:w-36">
+                Road<br />ready
+              </div>
+            </div>
+            <div className="flex justify-between border-t border-line pt-5">
+              <span className="text-sm text-zinc-400">Size guide</span>
+              <a href="#guide" className="font-bold text-grip">Learn the code →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" className="section-pad border-t border-line bg-panel">
+        <div className="container-shell">
+          <p className="eyebrow">What we do</p>
+          <h2 className="section-title">Built for the road ahead</h2>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {services.map((service) => (
+              <article key={service.number} className="card p-6 transition hover:border-grip/60">
+                <span className="text-sm font-black text-grip">{service.number}</span>
+                <h3 className="mt-10 text-xl font-black uppercase">{service.title}</h3>
+                <p className="mt-3 leading-7 text-zinc-400">{service.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="catalogue" className="section-pad">
+        <div className="container-shell">
+          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div>
+              <p className="eyebrow">Featured catalogue</p>
+              <h2 className="section-title">Find your fit</h2>
+            </div>
+            <p className="max-w-md text-zinc-400">Illustrative products for this concept — availability and specifications are placeholders.</p>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {tyres.map((tyre) => (
+              <article key={tyre.name} className="card overflow-hidden">
+                <div className="grid h-44 place-items-center bg-zinc-950">
+                  <div className="grid h-28 w-28 place-items-center rounded-full border-[14px] border-zinc-700 bg-ink shadow-inner">
+                    <span className="h-10 w-10 rounded-full border-4 border-grip" />
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs font-bold uppercase tracking-wider text-grip">{tyre.type}</span>
+                    <span className="rounded-full bg-zinc-800 px-3 py-1 text-xs text-zinc-300">{tyre.tag}</span>
+                  </div>
+                  <h3 className="mt-4 text-xl font-black uppercase">{tyre.name}</h3>
+                  <p className="mt-2 text-zinc-400">{tyre.size}</p>
+                  <a href="#contact" className="mt-6 inline-block font-bold text-white hover:text-grip">Ask about availability →</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="guide" className="section-pad border-y border-line bg-panel">
+        <div className="container-shell grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+          <div>
+            <p className="eyebrow">Tyre size guide</p>
+            <h2 className="section-title">Read the code</h2>
+            <p className="mt-5 max-w-md leading-7 text-zinc-400">
+              Tyre markings look technical, but each section tells you something useful. Always confirm fitment against your vehicle handbook or a tyre specialist.
+            </p>
+          </div>
+          <div className="space-y-4">
+            {sizeSteps.map(([code, label, text]) => (
+              <div key={code} className="card grid grid-cols-[82px_1fr] gap-4 p-5 sm:grid-cols-[110px_1fr] sm:p-6">
+                <div className="text-3xl font-black text-grip">{code}</div>
+                <div>
+                  <h3 className="font-black uppercase">{label}</h3>
+                  <p className="mt-1 text-sm leading-6 text-zinc-400">{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="hours" className="section-pad">
+        <div className="container-shell grid gap-8 lg:grid-cols-2">
+          <div>
+            <p className="eyebrow">Opening hours</p>
+            <h2 className="section-title">When to drop by</h2>
+            <p className="mt-5 text-zinc-400">Placeholder hours for the fictional shop.</p>
+          </div>
+          <div className="card divide-y divide-line p-6">
+            {[
+              ["Monday – Friday", "8:00 – 18:00"],
+              ["Saturday", "9:00 – 16:00"],
+              ["Sunday", "Closed"],
+            ].map(([day, hours]) => (
+              <div key={day} className="flex justify-between gap-5 py-4 font-bold">
+                <span className="text-zinc-400">{day}</span>
+                <span>{hours}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="section-pad border-t border-line bg-grip text-ink">
+        <div className="container-shell grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
+          <div>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em]">Get in touch</p>
+            <h2 className="text-4xl font-black uppercase leading-tight sm:text-5xl">Let’s get you rolling</h2>
+            <p className="mt-5 max-w-md leading-7 text-ink/70">
+              Placeholder contact: +44 0000 000000 · hello@grippoint.example
+            </p>
+            <p className="mt-3 text-sm font-bold">Concept project — replace all placeholder details before launch.</p>
+          </div>
+          <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" className="grid gap-4 rounded-2xl bg-ink p-6 text-white sm:p-8">
+            <label className="grid gap-2 text-sm font-bold">
+              Name
+              <input required name="name" className="rounded-lg border border-line bg-panel px-4 py-3 outline-none focus:border-grip" placeholder="Your name" />
+            </label>
+            <label className="grid gap-2 text-sm font-bold">
+              Email
+              <input required type="email" name="email" className="rounded-lg border border-line bg-panel px-4 py-3 outline-none focus:border-grip" placeholder="you@example.com" />
+            </label>
+            <label className="grid gap-2 text-sm font-bold">
+              Message
+              <textarea required name="message" rows={4} className="resize-y rounded-lg border border-line bg-panel px-4 py-3 outline-none focus:border-grip" placeholder="Tell us your tyre size or what you need" />
+            </label>
+            <button type="submit" className="rounded-full bg-grip px-6 py-3 font-black text-ink transition hover:bg-yellow-300">
+              Send enquiry
+            </button>
+            <p className="text-xs text-zinc-500">Form is connected to Formspree using a placeholder form ID.</p>
+          </form>
+        </div>
+      </section>
+
+      <footer className="border-t border-line bg-ink py-8">
+        <div className="container-shell flex flex-col gap-3 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 GripPoint Tyres. Concept project.</p>
+          <p>Fictional brand · Placeholder details · Static export</p>
+        </div>
+      </footer>
+    </main>
+  );
+}
