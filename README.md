@@ -1,6 +1,6 @@
 # GripPoint Tyres
 
-A fictional tyre-shop concept built with Next.js, TypeScript and Tailwind CSS. It is mobile-first and configured for static export.
+A fictional tyre-shop concept built with Next.js, TypeScript and Tailwind CSS. It is mobile-first, includes an interactive SVG tyre-size finder, and is configured for static export.
 
 ## Run locally
 
